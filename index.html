@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feed Snappy</title>
 <meta name="claude:search" content="A calorie and water tracker where you care for a googly-eyed carnivorous plant, like a virtual pet. Log food and drinks to watch it chomp and perk up.">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Bagel+Fat+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#dcefe6;--card:#fbfffc;--ink:#173226;--soft:#557466;--leaf:#3f9142;--trap:#c22762;--pot:#e8a31d;--water:#1c7fc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#dcefe6;--card:#fbfffc;--ink:#173226;--soft:#557466;--leaf:#3f9142;--trap:#c22762;--pot:#b8603a;--water:#1c7fc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10231d;--card:#19332a;--ink:#e6f6ec;--soft:#9dbfaf;--water:#4fb0f0}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#10231d;--card:#19332a;--ink:#e6f6ec;--soft:#9dbfaf;--water:#4fb0f0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -66,67 +66,66 @@ label{color:var(--soft);font-size:.85rem;flex:1}
 @keyframes drip{0%{opacity:0;translate:0}20%{opacity:1}100%{opacity:0;translate:0 60px}}
 @keyframes buzz{0%,100%{translate:0}20%{translate:-35px 30px}40%{translate:-5px 65px}60%{translate:25px 20px}80%{translate:-20px -15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.drool{display:none}}
+[hidden]{display:none!important}
+#find .row button{flex:none}
+#results{max-height:320px;overflow-y:auto}
+#results li{padding:3px 0}
+#results button,#picked .head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:var(--ink)}
+#results button{background:var(--bg);border:2px solid transparent;border-radius:14px;padding:8px}
+#results button:hover{border-color:var(--leaf)}
+.pic{width:48px;height:48px;flex:none;border-radius:10px;background:#fff center/contain no-repeat}
+.info{flex:1;min-width:0}.info small{display:block;color:var(--soft);font-weight:500}
+#picked{background:var(--bg);border-radius:16px;padding:12px;margin-top:8px}
+.chips button{flex:1;background:none;color:var(--ink);border-color:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.total{font:2rem "Bagel Fat One",cursive;text-align:center;margin:10px 0 0}
+#go{width:100%;margin-top:8px}
+summary{cursor:pointer;color:var(--soft);font-weight:800;margin-top:10px}
+#bloom{display:none;transform-origin:150px 262px}
+.bloom #bloom{display:block;animation:grow 1.4s ease-out}
+@keyframes grow{from{scale:.1;opacity:0}}
+/* pocket pet */
+:root:root{--bg:#4b3f8f;--card:#c5d89a;--ink:#1f2b12;--soft:#3f5426;--leaf:#2f5a1c;--trap:#8a1f4f;--water:#135a86}
+body{font-family:"Pixelify Sans",monospace}
+h1,#say{color:#fff}h1,h2{font-family:"Pixelify Sans",monospace;font-weight:700}
+#art{background:#c5d89a;border:10px solid #221c45;border-radius:16px;overflow:hidden}
+section{border:6px solid #221c45;border-radius:14px}
+input,button{font-family:"Pixelify Sans",monospace;border-radius:4px}
+.acts button{background:#ffcf3f;border:4px solid #221c45;color:#221c45}
+#results button,#picked{background:#b4c888}
+.sway{animation:sway 3s steps(3) infinite alternate}
+#jaw{animation:none}.shut #jaw{transform:translateY(30px)}
+.chip{display:flex;flex-direction:column;align-items:center;gap:2px;background:#ffcf3f;border:4px solid #221c45;color:#221c45;padding:4px 10px;line-height:1.1}
+.chip small{font:700 .7rem "Pixelify Sans",monospace;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tray{flex-wrap:wrap;justify-content:center;align-items:flex-end;color:#fff}#tray span{flex-basis:100%;text-align:center;font-weight:700}
+canvas#art{display:block;width:100%;height:auto;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
 <main>
 <h1>Feed Snappy</h1>
 <p id="say" aria-live="polite"></p>
-<svg id="art" viewBox="0 0 340 340" role="img" aria-label="Snappy, a flytrap with googly eyes">
-<defs><radialGradient id="mouth"><stop stop-color="#ff6f9c"/><stop offset="1" stop-color="#8f0f45"/></radialGradient><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8bd05a"/><stop offset="1" stop-color="#2f7d3a"/></linearGradient></defs>
-<g id="plant"><g class="sway">
-<path d="M170 270C175 220 100 225 112 155" fill="none" stroke="var(--leaf)" stroke-width="18" stroke-linecap="round"/>
-<path d="M170 265C172 225 112 222 109 168" fill="none" stroke="#a5dc72" stroke-width="4" stroke-linecap="round"/>
-<path d="M185 265C230 240 215 205 245 210s10 28-4 15M150 265C120 245 110 275 90 255s8-24 12-10" fill="none" stroke="#6db54a" stroke-width="4" stroke-linecap="round"/>
-<g class="leaf"><path d="M165 260Q90 270 70 215Q140 200 165 260Z" fill="url(#skin)"/><path d="M165 260Q120 245 78 219M128 246l-4-22M128 246l-25 6" fill="none" stroke="#c4ea90" stroke-width="2"/></g>
-<g class="leaf" style="animation-delay:-1.3s"><path d="M175 255Q260 265 285 205Q200 190 175 255Z" fill="url(#skin)"/><path d="M175 255Q230 235 277 209M220 236l4-24M220 236l30 6" fill="none" stroke="#c4ea90" stroke-width="2"/></g>
-<!-- lower jaw -->
-<g id="throat"><path d="M108 150Q185 105 266 120L262 167Q190 185 108 150Z" fill="#3d0522"/><path d="M130 157Q175 145 226 163Q232 172 210 175Q165 176 130 157Z" fill="#e8628f"/></g>
-<path d="M105 150Q150 245 270 165Q190 175 105 150Z" fill="url(#skin)" stroke="#245e2d" stroke-width="3"/>
-<path d="M108 151Q180 190 269 165Q190 175 108 151Z" fill="#a81d55"/>
-
-
-<g id="tl" fill="#fffbe8" stroke="#b9a97c" stroke-width="1"></g>
-
-<g id="jaw">
-<path d="M105 150Q110 30 275 118Q190 125 105 150Z" fill="url(#skin)" stroke="#245e2d" stroke-width="3"/>
-<g fill="#c4ea90"><circle cx="128" cy="112" r="5"/><circle cx="122" cy="128" r="3"/><circle cx="244" cy="106" r="4"/><circle cx="173" cy="103" r="3"/></g>
-<path d="M108 149Q185 106 273 118Q190 125 108 149Z" fill="#a81d55"/>
-
-<g id="tu" fill="#fffbe8" stroke="#b9a97c" stroke-width="1"></g>
-
-<g stroke="#173226" stroke-width="3" fill="#fff"><circle cx="142" cy="73" r="29"/><circle cx="204" cy="76" r="33"/></g>
-<circle id="p1" r="13" fill="#111"/><circle id="p2" r="15" fill="#111"/>
-<g fill="#72bd4d" stroke="#245e2d" stroke-width="2"><circle class="lid" cx="142" cy="73" r="30"/><circle class="lid" cx="204" cy="76" r="34"/></g>
-</g>
-</g></g>
-<g id="sick" font-size="34" aria-hidden="true"><text x="262" y="190">🌡️</text><text x="70" y="95">💫</text></g>
-<text class="buzz" x="285" y="80" font-size="22" aria-hidden="true">🪰</text>
-<path d="M108 268h124l-17 66h-90z" fill="var(--pot)"/><rect x="98" y="256" width="144" height="22" rx="8" fill="var(--pot)" stroke="#b77c0b" stroke-width="3"/>
-<ellipse cx="170" cy="258" rx="62" ry="7" fill="#5b3a22"/>
-<path d="M113 290l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 9-6" fill="none" stroke="#fff3c4" stroke-width="4"/>
-<text x="170" y="322" text-anchor="middle" font-family="Bagel Fat One,cursive" font-size="20" fill="#5b3a22">Snappy</text>
-<g id="jar">
-<rect x="262" y="250" width="70" height="84" rx="16" fill="#bfe9ff" fill-opacity=".3" stroke="#8ccbe0" stroke-width="4"/>
-<g font-size="17" aria-hidden="true"><text class="jf" x="270" y="277">🪰</text><text class="jf" x="303" y="286" style="animation-delay:-.4s">🪰</text><text class="jf" x="283" y="300" style="animation-delay:-.9s">🪰</text></g>
-<rect x="270" y="308" width="54" height="19" rx="4" fill="#fff3c4"/><text x="297" y="322" text-anchor="middle" font-family="Bagel Fat One,cursive" font-size="13" fill="#5b3a22">Flies</text>
-<path d="M271 262v38" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-<g id="lid"><rect x="268" y="237" width="58" height="15" rx="5" fill="#c22762"/></g>
-</g>
-</svg>
+<canvas id="art" width="680" height="680" role="img" aria-label="Snappy, a pixel flytrap with googly eyes, beside a jar of flies"></canvas>
 <div class="row acts"><button data-act="pet">Pet</button><button data-act="dance">Dance</button><button data-act="jump">Jump</button><button data-act="sing">Sing</button><button data-act="burp">Burp</button><button data-act="nap">Nap</button></div>
+<div class="row" id="tray" hidden></div>
 
 <section>
 <h2>Food</h2>
 <p><span id="ctext"></span></p><progress id="cbar" aria-label="Calories toward goal"></progress>
-<form id="find"><div class="row"><input id="q" type="search" placeholder="Search a product or barcode" aria-label="Search a product or barcode" required><button>Search</button></div></form>
+<form id="find"><div class="row"><input id="q" type="search" placeholder="Product name or barcode" aria-label="Product name or barcode" required><button>Search</button></div></form>
 <p id="found" aria-live="polite"></p><ul id="results"></ul>
-<div class="row"><label>Grams you ate<input id="grams" type="number" min="1" max="3000" value="100"></label></div>
-<p><small>Food data from <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Check odd values against the packet.</small></p>
-<form id="food">
+<div id="picked" hidden>
+<div class="head" id="head"></div>
+<div class="row chips" id="chips"></div>
+<div class="row"><label>Grams<input id="grams" type="number" inputmode="numeric" min="1" max="3000"></label></div>
+<p class="total" id="total" aria-live="polite"></p>
+<button type="button" id="go">Release a fly</button>
+</div>
+<form id="food"><details><summary>Type it in yourself</summary>
 <div class="row"><input id="name" placeholder="What did you eat?" aria-label="Food name" required></div>
-<div class="row"><input id="kcal" type="number" min="1" max="5000" placeholder="Calories" aria-label="Calories" required><button>Feed a fly</button></div>
-</form>
+<div class="row"><input id="kcal" type="number" min="1" max="5000" placeholder="Calories" aria-label="Calories" required><button>Release a fly</button></div>
+</details></form>
+<p><small>Food data from <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Check odd values against the packet.</small></p>
 <ul id="list"></ul>
 </section>
 
@@ -162,70 +161,368 @@ function render(msg){
     t.textContent=`🪰 ${f.n}, ${f.k} cal`;b.textContent='Remove';
     b.onclick=()=>{s.foods.splice(i,1);render()};
     li.append(t,b);return li}));
+  // flies still waiting: also shown as big tappable buttons, so they can be fed without dragging
+  const pend=s.foods.filter(f=>f.p&&f.id),tray=$('tray');
+  tray.hidden=!pend.length;
+  tray.replaceChildren(...(pend.length?[Object.assign(document.createElement('span'),{textContent:'Flies waiting. Drag one to his mouth, or tap it here:'})]:[]),...pend.map(f=>{
+    const b=document.createElement('button'),z=flySize(f.k),sm=document.createElement('small');
+    b.type='button';b.className='chip';b.setAttribute('aria-label',`Feed Snappy your ${f.n}, a ${SIZE_NAME[z]} fly`);
+    b.style.fontSize=['1.3rem','1.8rem','2.4rem'][z];b.textContent='🪰';sm.textContent=f.n;b.append(sm);
+    b.onclick=()=>{let o=fl.get(f.id);if(!o){o={id:f.id,x:8,y:13,sz:z};fl.set(f.id,o)}cv.scrollIntoView({block:'center',behavior:'smooth'});eatFly(o)};
+    return b}));
   const thirsty=w<s.wg/4;
   const ill=c>s.cg*1.1;
   $('art').classList.toggle('ill',ill);
-  $('plant').style.transform=ill?'rotate(8deg) scaleY(.92)':thirsty?'rotate(5deg) scaleY(.94)':'';
-  $('say').textContent=ill?'Oof, too many flies! Snappy has a tummy ache and needs a little nap.':msg||(!c&&!w?'Snappy is waiting for breakfast. Log some food to send him a fly, or add water.':
+  const bloom=!ill&&Math.abs(c-s.cg)<=200;
+  $('art').classList.toggle('bloom',bloom);
+  $('art').classList.toggle('droop',ill||thirsty);
+  $('say').textContent=ill?'Oof, too many flies! Snappy has a tummy ache and needs a little nap.':bloom?'Snappy is in bloom! Right around your calorie goal.':msg||(!c&&!w?'Snappy is waiting for breakfast. Log some food to send him a fly, or add water.':
     w>=s.wg&&c?'Fed and watered. Snappy is thriving!':
     thirsty?'Snappy is a bit droopy. Got any water?':
     !c?'Nicely watered. Now Snappy wants a snack.':'Snappy is happy to share your day.');
   save();
 }
 
-// fangs placed along each lip curve, tips pointing into the mouth
-function fangs(id,cy,y1,x1,dir,n,from){
-  const pt=t=>[(1-t)**2*105+2*t*(1-t)*190+t*t*x1,(1-t)**2*150+2*t*(1-t)*cy+t*t*y1];
-  let h='';
-  for(let i=0;i<n;i++){
-    const t=from+i*(.92-from)/(n-1),[ax,ay]=pt(t-.035),[bx,by]=pt(t+.035),len=(8+9*Math.sin(Math.PI*t))*(i%2?.75:1);
-    const tx=(ax+bx)/2-4,ty=(ay+by)/2+dir*len;
-    h+=`<path d="M${ax} ${ay}Q${ax} ${ay+dir*len*.6} ${tx} ${ty}Q${bx} ${ty-dir*len*.4} ${bx} ${by}Z"/>`;
-  }
-  $(id).innerHTML=h;
+// LCD: a real 68x68 pixel array. 0 off, 1 dark, 2 mid
+const N=68,px=new Uint8Array(N*N),cv=$('art'),g2=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const set=(x,y,v=1)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<N&&y<N)px[y*N+x]=v};
+const box=(x,y,w,h,v)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,v)};
+const disc=(x,y,r,v)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.8)set(x+i,y+j,v)};
+const spr=(s,x,y,v)=>s.split('/').forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='#')set(x+i,y+j,v)}));
+const art={fly:'#...#/.#.#./..#../.###./..#..',heart:'.#.#./#####/#####/.###./..#..',drop:'..#../.###./#####/#####/.###.',note:'..##./..#.#/..#../###../###..',z:'####/..#./.#../####',spark:'..#../..#../##.##/..#../..#..',puff:'.##../####./.####/..##.',therm:'..#/.#./#../##.'};
+const font={S:'###/#../###/..#/###',N:'#.#/###/###/###/#.#',A:'.#./#.#/###/#.#/#.#',P:'###/#.#/###/#../#..',Y:'#.#/#.#/.#./.#./.#.',F:'###/#../##./#../#..',L:'#../#../#../#../###'};
+const word=(w,x,y,v)=>[...w].forEach((c,i)=>spr(font[c],x+i*4,y,v));
+// thick tapered quadratic curve, for stem and leaves
+function curve(a,b,c,rad,v){for(let t=0;t<=1;t+=.03){const q=k=>(1-t)**2*a[k]+2*t*(1-t)*b[k]+t*t*c[k];disc(Math.round(q(0)),Math.round(q(1)),rad(t),v)}}
+
+// leaf: mid-tone blade, dark outline, light midrib and veins
+function leaf(a,b,c){
+  const q=(t,k)=>(1-t)**2*a[k]+2*t*(1-t)*b[k]+t*t*c[k],m=new Set();
+  for(let t=0;t<=1;t+=.02){const x=Math.round(q(t,0)),y=Math.round(q(t,1)),r=Math.round(Math.sin(Math.PI*t**.8)*4);
+    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.5)m.add((y+j)*N+x+i)}
+  for(const p of m)set(p%N,Math.floor(p/N),[1,-1,N,-N].every(d=>m.has(p+d))?13:1);
+  for(let t=.08;t<.9;t+=.02)set(q(t,0),q(t,1),4);
+  for(const t of [.3,.5,.68]){const x=q(t,0),y=q(t,1);let ux=q(t+.05,0)-x,uy=q(t+.05,1)-y;const l=Math.hypot(ux,uy);ux/=l;uy/=l;
+    for(const s of [-1,1])for(let d=1;d<=2;d++)set(x+ux*d-uy*d*s,y+uy*d+ux*d*s,4)}
 }
-fangs('tu',125,118,275,1,8,.22);
-fangs('tl',175,165,270,-1,7,.27);
+const PAL='bccf90 17240f 5d7a36 3f9a3a 9bd34f d8315b fdfdf2 c0603a 2f8fd0 e0468a 8a8a2e 000000 6b0f2c 2f8a3c f5c52c ffe9c4 2a7a30 8c4528 e08a5c 4a3220 bfe6f5 d3d6c0 f26a8f a86a42 d4e8d0'.split(' ').map(c=>'#'+c);
+const eyes=[{x:31,r:6},{x:44,r:7}].map(e=>({...e,dx:0,dy:3,vx:0,vy:0}));
+const kick=()=>eyes.forEach(e=>{e.vx+=Math.random()*3-1.5;e.vy-=1.5+Math.random()});
+let bits=[],gap=1,move=null,frame=0;
 
-// googly eyes: each pupil is a loose spring pulled down by gravity
-const eyes=[{el:$('p1'),x:142,y:73,r:14},{el:$('p2'),x:204,y:76,r:16}].map(e=>({...e,dx:0,dy:e.r,vx:0,vy:0}));
-const kick=()=>eyes.forEach(e=>{e.vx+=Math.random()*16-8;e.vy-=8+Math.random()*5});
-(function tick(){
-  for(const e of eyes){
-    e.vy+=.7;
-    if($('art').classList.contains('ill')){const t=Date.now()/180;e.vx+=Math.cos(t);e.vy+=Math.sin(t)}
-    e.vx*=.96;e.vy*=.96;e.dx+=e.vx;e.dy+=e.vy;
-    const d=Math.hypot(e.dx,e.dy);
-    if(d>e.r){const nx=e.dx/d,ny=e.dy/d,v=e.vx*nx+e.vy*ny;e.dx=nx*e.r;e.dy=ny*e.r;if(v>0){e.vx-=1.6*v*nx;e.vy-=1.6*v*ny}}
-    e.el.setAttribute('cx',e.x+e.dx);e.el.setAttribute('cy',e.y+e.dy);
+// extra shading and props, drawn after the main shapes by reading what is already there
+function detail(ill,t){
+  const src=px.slice(),at=(x,y)=>x>=0&&y>=0&&x<N&&y<N?src[y*N+x]:0;
+  const body=ill?10:3,dk=ill?2:16;
+  // head and body: rim light on the top edge, shadow under the bottom edge, dithered underbelly
+  for(let y=18;y<54;y++)for(let x=18;x<62;x++){
+    if(at(x,y)!==body)continue;
+    if(at(x,y-1)===0&&x%3!==0)set(x,y,4);
+    else if(at(x,y+1)===1)set(x,y,dk);
+    else if(at(x,y+2)===1&&(x+y)%2===0)set(x,y,dk);
+    else if(at(x+1,y)===1&&at(x,y+1)!==0&&y>30)set(x,y,dk);
   }
-  requestAnimationFrame(tick);
-})();
-$('jar').onclick=e=>{e.stopPropagation();$('name').focus()};
-$('art').onclick=()=>{kick();burst('✨');render('Boing! That tickles.')};
+  // freckles
+  for(const [x,y] of [[41,24],[42,24],[46,24],[47,24],[47,25],[50,27],[44,27],[33,40],[34,40],[40,41],[41,41],[41,42],[46,39],[47,39],[30,38],[38,45],[39,45],[47,44],[35,42]])
+    if(at(x,y)===body)set(x,y,dk);
+  // lips catch the light along their top edge
+  for(let y=26;y<46;y++)for(let x=22;x<58;x++)if(at(x,y)===5&&at(x,y-1)===1&&x%2===0)set(x,y,22);
+  // tongue: the bottom of the throat
+  for(let y=26;y<46;y++)for(let x=22;x<58;x++)
+    if(at(x,y)===12&&(at(x,y+1)===5||(at(x,y+1)===12&&at(x,y+2)===5)))set(x,y,9);
+  // dew on the leaves
+  for(const [x,y] of [[16,42],[22,44],[56,40],[60,36],[30,47]])
+    if(at(x,y)===13||at(x,y)===4)set(x,y,20);
+  // shelf under everything
+  for(let x=4;x<52;x++){if(at(x,66)===0)set(x,66,x%12===5?19:23);if(at(x,67)===0)set(x,67,19)}
+  // jar: tinted glass, glint, shaded lid
+  for(let y=51;y<67;y++)for(let x=53;x<66;x++)if(at(x,y)===0)set(x,y,24);
+  for(let y=52;y<58;y++)if(at(65,y)===0)set(65,y,20);
+  set(64,52,20);
+  for(let y=43;y<52;y++)for(let x=52;x<68;x++){
+    if(at(x,y)!==9)continue;
+    if(at(x,y+1)!==9)set(x,y,5);else if(at(x,y-1)!==9)set(x,y,22);
+  }
+  // a cloud drifting at the top, and a ladybird on the shelf
+  {const cx=14+Math.round(Math.sin(t*.15)*8);
+   for(const [i,j,r] of [[0,0,3],[4,-1,4],[9,0,3]])for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)
+     if(a*a+b*b<=r*r+r*.8&&at(cx+i+a,7+j+b)===0)set(cx+i+a,7+j+b,b>=r-1?21:6);
+   for(let a=-2;a<=12;a++)if(at(cx+a,10)===0||at(cx+a,10)===6)set(cx+a,10,21)}
+  spr('.###./#####/#####/.###.',8,62,5);for(let x=9;x<=11;x++)set(x,61,1);for(let y=62;y<66;y++)set(10,y,1);set(9,64,1);set(12,63,1);set(8,60,1);set(12,60,1);
+  // pollen drifting past
+  if(!calm)for(let i=0;i<4;i++){
+    const x=6+i*15+Math.round(Math.sin(t*.9+i*2)*3),y=Math.floor((t*2.5+i*13)%46)+3;
+    if(at(x,y)===0)set(x,y,4);
+  }
+}
+// clay pot: soil mound, lit rim lip, barrel body shaded left to right, engraved name, outline
+function pot(){
+  const cx=34;
+  // soil mound peeking between the leaf bases
+  for(let x=24;x<=44;x++)if(!px[51*N+x])set(x,51,19);
+  // rim
+  for(let y=52;y<=55;y++){
+    const inset=y===52?2:y===55?1:0,l=cx-15+inset,r=cx+15-inset;
+    for(let x=l;x<=r;x++){
+      let v=7;
+      if(y===52)v=x%4===1?23:19;
+      else if(y===53)v=x>=r-2?7:18;
+      else if(y===54)v=x>=r-2?17:x<=l+1?18:7;
+      else v=17;
+      set(x,y,v);
+    }
+    set(l-1,y,1);set(r+1,y,1);
+  }
+  // body, tapering, lit on the left and in shade on the right
+  for(let j=0;j<10;j++){
+    const y=56+j,hw=14-j*.4,l=Math.round(cx-hw),r=Math.round(cx+hw);
+    for(let x=l;x<=r;x++){
+      let v=7;
+      if(x<=l+1)v=18;else if(x===l+2&&j%2===0)v=18;
+      else if(x>=r-2)v=17;else if(x===r-3&&j%2===1)v=17;
+      if(j===9&&v===7)v=17;
+      set(x,y,v);
+    }
+    set(l-1,y,1);set(r+1,y,1);
+    if(j===9)for(let x=l-1;x<=r+1;x++)set(x,y+1,1);
+  }
+  // speckles in the clay
+  for(const [x,y,v] of [[26,64,17],[40,64,17],[30,63,17],[35,63,18],[29,64,18],[43,63,18],[27,57,18],[41,57,17]])
+    if(px[y*N+x]===7)set(x,y,v);
+  // engraved name: dark shadow, then the lettering
+  word('SNAPPY',24,59,17);word('SNAPPY',23,58,15);
+}
+// food flies: every logged food becomes a fly (small, regular or big by calories) you can drag into his mouth
+const FLY=[
+  {w:7,h:7,f:['W.....W/WW...WW/.WWBWW./..RBR../.BBBBB./..BBB../..B.B..','......./......./WWWBWWW/.WRBRW./.BBBBB./..BBB../..B.B..']},
+  {w:9,h:9,f:['W.......W/WW.....WW/.WWW.WWW./..WWBWW../...RBR.../..BBBBB../..BBBBB../...BBB.../..B.B.B..','........./........./WWWW.WWWW/.WWWBWWW./...RBR.../..BBBBB../..BBBBB../...BBB.../..B.B.B..']},
+  {w:11,h:11,f:['W.........W/WW.......WW/.WWW...WWW./..WWW.WWW../....WBW..../....RBR..../...BBBBB.../..BBBBBBB../..BBBBBBB../...BBBBB.../..B.B.B.B..','.........../.........../.........../WWWWW.WWWWW/.WWWWBWWWW./....RBR..../...BBBBB.../..BBBBBBB../..BBBBBBB../...BBBBB.../..B.B.B.B..']}
+];
+// colour sprite: B body, W wings, R eyes; "all" paints every cell one colour (used for the halo)
+const sprC=(rows,x,y,all)=>rows.split('/').forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')set(x+i,y+j,all??({B:1,W:8,R:5}[c]))}));
+const flySize=k=>k<150?0:k<400?1:2,SIZE_NAME=['small','regular','big'];
+const fl=new Map(),fresh=new Set(),ptr={x:0,y:0,x0:0,y0:0};
+let held=null,justDragged=false;
+const inMouth=(x,y)=>x>=24&&x<=58&&y>=22&&y<=44;
+const SLOTS=[[8,13],[20,11],[8,26],[20,25],[60,9],[60,20]];
+const homeOf=i=>SLOTS[i];
+function drawFlies(now,t){
+  const list=s.foods.filter(f=>f.p&&f.id).slice(0,SLOTS.length);
+  for(const [id,o] of fl)if(!o.eat&&!list.some(f=>f.id===id)){fl.delete(id);if(held===o)held=null}
+  list.forEach((f,i)=>{
+    const [hx,hy]=homeOf(i);let o=fl.get(f.id);
+    if(!o){const born=fresh.has(f.id);fresh.delete(f.id);o={id:f.id,x:born?58:hx,y:born?50:hy,hold:false,eat:0};fl.set(f.id,o)}
+    o.sz=flySize(f.k);
+    if(o.hold){o.x=ptr.x;o.y=ptr.y}
+    else{const w=calm?0:1;
+      o.x+=(hx+Math.sin(t*1.7+i*2.1)*2.5*w-o.x)*.22;o.y+=(hy+Math.cos(t*2.3+i*1.3)*2*w-o.y)*.22}
+    const z=FLY[o.sz],sp=z.f[calm?0:Math.floor(t*14+i)%2],x=Math.round(o.x-z.w/2),y=Math.round(o.y-z.h/2);
+    if(o.hold)for(const [a,b] of [[-1,0],[1,0],[0,-1],[0,1]])sprC(sp,x+a,y+b,6);
+    sprC(sp,x,y);
+    // a blinking sparkle says "pick me up"
+    if(!o.hold&&(calm||Math.floor(t*2+i)%2===0)){const cx=x+z.w+1,cy=y;
+      for(const [a,b] of [[0,0],[-1,0],[1,0],[0,-1],[0,1]])set(cx+a,cy+b,14)}
+  });
+  // a fly that was dropped in his mouth shrinks away
+  for(const [id,o] of fl)if(o.eat){
+    const p=(now-o.eat)/240;
+    if(p>=1){fl.delete(id);continue}
+    o.x+=(40-o.x)*.4;o.y+=(32-o.y)*.4;
+    const z=FLY[Math.max(0,o.sz-Math.floor(p*3))];
+    sprC(z.f[0],Math.round(o.x-z.w/2),Math.round(o.y-z.h/2));
+  }
+}
+const gpos=ev=>{const r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*N,(ev.clientY-r.top)/r.height*N]};
+function flyAt(x,y){let best=null,bd=1e9;
+  for(const o of fl.values()){if(o.eat)continue;const d=Math.hypot(o.x-x,o.y-y);if(d<=FLY[o.sz].w/2+3&&d<bd){best=o;bd=d}}
+  return best}
+function chomp(n){
+  const c=cv.classList;
+  c.add('shut');kick();
+  setTimeout(()=>{c.remove('shut');kick();
+    if(n>1)setTimeout(()=>chomp(n-1),120);
+    else burst(c.contains('ill')?'💫':'💖')},300);
+}
+function eatFly(o){
+  const f=s.foods.find(f=>f.id===o.id);if(!f)return;
+  f.p=false;o.eat=performance.now();cv.classList.remove('asleep');
+  setTimeout(()=>chomp(o.sz===2?2:1),160);
+  render([`Nibble! A little ${f.n} snack.`,`Chomp! Snappy loved sharing your ${f.n}.`,`GULP! Snappy wolfed down your ${f.n}.`][o.sz]);
+}
+cv.addEventListener('pointerdown',ev=>{
+  const [x,y]=gpos(ev),o=flyAt(x,y);if(!o)return;
+  held=o;o.hold=true;ptr.x=ptr.x0=x;ptr.y=ptr.y0=y;
+  try{cv.setPointerCapture(ev.pointerId)}catch(e){}
+  ev.preventDefault();
+});
+cv.addEventListener('pointermove',ev=>{
+  const [x,y]=gpos(ev);
+  if(held){ptr.x=x;ptr.y=y;return}
+  cv.style.cursor=flyAt(x,y)?'grab':'';
+});
+const letGo=ev=>{
+  if(!held)return;
+  const o=held;held=null;o.hold=false;justDragged=true;setTimeout(()=>justDragged=false,60);
+  // dropped in his mouth, or just tapped: he eats it. Anywhere else it flutters back
+  if(inMouth(ptr.x,ptr.y)||Math.hypot(ptr.x-ptr.x0,ptr.y-ptr.y0)<1.5)eatFly(o);
+};
+cv.addEventListener('pointerup',letGo);cv.addEventListener('pointercancel',()=>{if(held){held.hold=false;held=null}});
+cv.addEventListener('touchstart',ev=>{const t=ev.touches[0],[x,y]=gpos(t);if(flyAt(x,y))ev.preventDefault()},{passive:false});
+function draw(now){
+  const c=cv.classList,ill=c.contains('ill'),t=calm?0:now/1000;
+  px.fill(0);
+  gap+=((c.contains('shut')?0:1)-gap)*.6;
+  let hx=Math.round(Math.sin(t*1.5)*1.2),hy=c.contains('droop')?2:0;
+  if(move){const p=(now-move.at)/move.ms;
+    if(p>=1)move=null;
+    else if(move.k==='jump')hy-=Math.round(Math.abs(Math.sin(p*Math.PI*2))*7);
+    else hx+=Math.round(Math.sin(p*Math.PI*(move.k==='dance'?6:3))*(move.k==='dance'?5:2))}
+  if(c.contains('bloom')){
+    curve([30,52],[6,45],[9,10],()=>0,3);
+    for(const [x,y] of [[9,9],[15,20],[5,26]]){for(const [i,j] of [[0,-2],[2,0],[0,2],[-2,0]])disc(x+i,y+j,1,6);set(x,y,14)}
+  }
+  leaf([32,49],[20,48],[3,36]);leaf([36,49],[48,47],[64,33]);
+  curve([34,52],[36,42],[23+hx,33+hy],()=>1,3);
+  // jaws, column by column
+  for(let i=0;i<=32;i++){
+    const u=i/32,x=22+i+hx,bulge=Math.sin(Math.PI*Math.min(u,.95)),low=Math.round(32+u*3+hy),up=Math.round(32+u*3-gap*13*u+hy),top=Math.round(up-2-9*bulge);
+    for(let y=top;y<=up;y++)set(x,y,y===top||y===up?1:y>up-3?5:ill?10:y<top+3?4:3);
+    for(let y=low;y<=low+2+9*bulge;y++)set(x,y,y<low+3?5:y>low+1+9*bulge?1:ill?10:3);
+    if(gap>.5){for(let y=up+1;y<low;y++)if(u<.85)set(x,y,12);
+      const n=i%4;if(i>4&&i<31){if(n<2)box(x,up+1,1,3-n*2,6);else box(x,low-(n===2?3:1),1,n===2?3:1,6)}}
+  }
+  // googly eyes
+  const blink=frame%55>52;
+  eyes.forEach((e,k)=>{
+    e.vy+=.25;e.vx*=.9;e.vy*=.9;
+    if(ill){e.vx+=Math.cos(t*6)*.3;e.vy+=Math.sin(t*6)*.3}
+    e.dx+=e.vx;e.dy+=e.vy;
+    const max=e.r-3,d=Math.hypot(e.dx,e.dy);
+    if(d>max){e.dx*=max/d;e.dy*=max/d;e.vx*=-.5;e.vy*=-.5}
+    if(held){const a=Math.atan2(ptr.y-18,ptr.x-(e.x+hx));e.dx=Math.cos(a)*max;e.dy=Math.sin(a)*max;e.vx=e.vy=0}
+    const u=(e.x-22)/32,x=e.x+hx,y=Math.round(32+u*3-gap*13*u+hy-2-9*Math.sin(Math.PI*u)-e.r+2);
+    disc(x,y,e.r,1);disc(x,y,e.r-1,6);
+    for(let j=-e.r;j<=e.r;j++)for(let i=-e.r;i<=e.r;i++)if(i*i+j*j<=(e.r-1)*(e.r-1)+(e.r-1)*.8&&i+j>e.r*.7&&px[(y+j)*N+x+i]===6)set(x+i,y+j,21);
+    if(c.contains('asleep')||blink){disc(x,y,e.r-1,3);box(x-e.r+2,y+1,e.r*2-3,1,1)}
+    else{box(Math.round(x+e.dx)-2,Math.round(y+e.dy)-2,4,4,1);set(x+e.dx-1,y+e.dy-1,6);
+      if(ill)box(x-e.r+1,y-e.r+1,e.r*2-1,e.r-1,3)}
+  });
+  // pot
+  pot();
+  // jar of flies
+  const open=c.contains('open');
+  box(open?56:53,open?43:47,12,3,9);
+  box(52,51,1,16,8);box(66,51,1,16,8);box(53,50,13,1,8);box(53,67,13,1,8);
+  for(let k=0;k<2;k++)spr(art.fly,54+k*6+Math.round(Math.sin(t*7+k*2)),52+Math.round(Math.cos(t*5+k)),1);
+  word('FLY',54,60,1);
+  spr(art.fly,55+Math.round(Math.sin(t*2)*6),12+Math.round(Math.sin(t*3.3)*7),1);
+  detail(ill,t);
+  drawFlies(now,t);
+  if(ill){spr(art.therm,54+hx,34+hy,5);spr(art.spark,10+Math.round(Math.sin(t*4)*4),8,14)}
+  bits=bits.filter(b=>{const p=(now-b.at)/b.ms;if(p>=1)return false;
+    if(p>=0)spr(art[b.s],Math.round(b.x+b.dx*p),Math.round(b.y+b.dy*p-Math.sin(Math.PI*p)*b.arc),{heart:9,drop:8,z:8,spark:14}[b.s]||1);return true});
+  // paint the array as square LCD cells
+  offg.fillStyle='#c5d89a';offg.fillRect(0,0,N,N);
+  for(let i=0;i<px.length;i++){offg.fillStyle=PAL[px[i]];offg.fillRect(i%N,Math.floor(i/N),1,1)}
+}
 
+// CRT composite look: the 68x68 frame is kept at 1px per cell, then stretched row by row so every
+// pixel row becomes a scanline, with horizontal colour bleed, a trailing smear, glow and a vignette
+const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;return c};
+const off=mk(N),acc=mk(N),soft=mk(34),offg=off.getContext('2d'),accg=acc.getContext('2d'),sg=soft.getContext('2d');
+let scanC=null,scanW=0;
+function scanlines(w){
+  scanC=mk(w);scanW=w;const q=scanC.getContext('2d'),c=w/N;
+  for(let j=0;j<N;j++){
+    const y0=j*c,gr=q.createLinearGradient(0,y0,0,y0+c);
+    gr.addColorStop(0,'rgba(18,28,10,.55)');gr.addColorStop(.35,'rgba(18,28,10,.04)');
+    gr.addColorStop(.65,'rgba(18,28,10,.04)');gr.addColorStop(1,'rgba(18,28,10,.55)');
+    q.fillStyle=gr;q.fillRect(0,y0,w,c);
+  }
+  const v=q.createRadialGradient(w/2,w/2,w*.35,w/2,w/2,w*.75);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(10,15,5,.28)');
+  q.fillStyle=v;q.fillRect(0,0,w,w);
+  const sh=q.createLinearGradient(0,0,w*.6,w*.6);
+  sh.addColorStop(0,'rgba(255,255,255,.09)');sh.addColorStop(.45,'rgba(255,255,255,0)');
+  q.fillStyle=sh;q.fillRect(0,0,w,w);
+}
+// separate red/green/blue copies of the frame, so each can be nudged sideways like composite chroma fringing
+const chan=['#f00','#0f0','#00f'].map(col=>({cv:mk(N),col}));
+for(const ch of chan)ch.g=ch.cv.getContext('2d');
+let maskP=null,maskK=0;
+function vcr(now){
+  const t=now/1000;
+  const W=Math.round(cv.clientWidth*(devicePixelRatio||1));
+  if(W>0&&cv.width!==W)cv.width=cv.height=W;
+  const w=cv.width;if(!w)return;
+  if(scanW!==w)scanlines(w);
+  // tape persistence: the new frame fades in over the old one
+  accg.globalAlpha=calm?1:.4;accg.drawImage(off,0,0);accg.globalAlpha=1;
+  sg.drawImage(acc,0,0,34,34);
+  for(const ch of chan){ch.g.globalCompositeOperation='source-over';ch.g.drawImage(acc,0,0);
+    ch.g.globalCompositeOperation='multiply';ch.g.fillStyle=ch.col;ch.g.fillRect(0,0,N,N)}
+  const c=w/N,ph=t%8,glitch=!calm&&ph<.45,band=ph/.45*(N+12)-6;
+  g2.globalCompositeOperation='source-over';g2.globalAlpha=1;
+  g2.fillStyle='#000';g2.fillRect(0,0,w,w);
+  // red, green and blue add back together; red leans right and blue left, so edges pick up colour fringes
+  g2.globalCompositeOperation='lighter';g2.imageSmoothingEnabled=true;
+  const shift=[.4*c,0,-.4*c];
+  for(let j=0;j<N;j++){
+    const y0=Math.floor(j*c),h=Math.floor((j+1)*c)-y0;
+    let dx=calm?0:Math.sin(j*.35+t*2)*.12*c;
+    if(glitch&&Math.abs(j-band)<4)dx+=(Math.sin(j*2+t*50)*2+1.5)*c;
+    chan.forEach((ch,k)=>g2.drawImage(ch.cv,0,j,N,1,dx+shift[k],y0,w,h));
+  }
+  g2.globalCompositeOperation='source-over';
+  // a crisp, unsmoothed layer on top keeps the pixel edges defined under the bleed
+  g2.imageSmoothingEnabled=false;g2.globalAlpha=.32;
+  for(let j=0;j<N;j++){const y0=Math.floor(j*c);g2.drawImage(acc,0,j,N,1,0,y0,w,Math.floor((j+1)*c)-y0)}
+  g2.imageSmoothingEnabled=true;
+  // glow
+  g2.globalAlpha=.28;g2.drawImage(soft,0,0,w,w);
+  g2.globalAlpha=1;
+  // phosphor stripes: a 3-column red/green/blue mask, an exact whole number of device pixels wide so it can't moire
+  const k=3*Math.max(1,Math.round(devicePixelRatio||1));
+  if(!maskP||maskK!==k){maskK=k;const m=mk(k);m.height=1;const q=m.getContext('2d'),u=k/3;
+    ['#ffd2d2','#d2ffd2','#d2d2ff'].forEach((col,n)=>{q.fillStyle=col;q.fillRect(n*u,0,u,1)});
+    maskP=g2.createPattern(m,'repeat')}
+  g2.globalCompositeOperation='multiply';g2.fillStyle=maskP;g2.fillRect(0,0,w,w);
+  g2.globalCompositeOperation='source-over';
+  // scanlines, glass sheen and vignette
+  g2.drawImage(scanC,0,0);
+  if(!calm){
+    g2.fillStyle='rgba(255,255,255,.12)';
+    const n=glitch?40:5;
+    for(let i=0;i<n;i++)g2.fillRect(Math.random()*w,Math.random()*w,(8+Math.random()*60)*w/680,Math.max(1,c*.15));
+    if(glitch){g2.fillStyle='rgba(255,255,255,.25)';g2.fillRect(0,band*c-1,w,Math.max(2,c*.3))}
+  }
+}
+let last=0;
+let acc2=0;
+(function tick(now=0){
+  const fast=held||[...fl.values()].some(o=>o.eat),dt=now-last;
+  if(dt>(fast?16:66)){acc2+=dt;if(acc2>66){frame++;acc2=0}last=now;draw(now)}
+  vcr(now);requestAnimationFrame(tick)})();
+
+const icons={'💧':'drop','💖':'heart','💕':'heart','🎶':'note','🎵':'note','💤':'z','✨':'spark','💫':'spark','💨':'puff'};
 function burst(icon){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  for(let i=0;i<8;i++){
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.textContent=icon;t.setAttribute('x',180);t.setAttribute('y',150);t.setAttribute('font-size',22);
-    $('art').append(t);
-    if(!t.animate){t.remove();continue}
-    t.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.random()*220-110}px,${-60-Math.random()*100}px)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-out'}).onfinish=()=>t.remove();
-  }
+  if(calm)return;
+  for(let i=0;i<6;i++)bits.push({s:icons[icon]||'spark',at:performance.now()+i*60,ms:900,x:40,y:28,dx:Math.random()*40-20,dy:-12-Math.random()*16,arc:0});
 }
-
+cv.onclick=ev=>{
+  if(justDragged)return;
+  const r=cv.getBoundingClientRect(),x=(ev.clientX-r.x)/r.width*N,y=(ev.clientY-r.y)/r.height*N;
+  if(x>=50&&y>=42){$('name').closest('details')?.setAttribute('open','');($('q')||$('name')).focus();return}
+  kick();burst('✨');render('Boing! That tickles.');
+};
 function feed(icon,from,msg){
-  $('art').classList.remove('asleep');
-  const f=$('fly'),isFly=icon==='🪰';
-  f.textContent=icon;
-  $('art').scrollIntoView({block:'nearest',behavior:'smooth'});
+  const c=cv.classList,fly=icon==='🪰';
+  c.remove('asleep');cv.scrollIntoView({block:'nearest',behavior:'smooth'});
   setTimeout(()=>{
-    const at=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform($('art').getScreenCTM());return `translate(${p.x-16}px,${p.y-22}px)`};
-    const b=from.getBoundingClientRect(),start=isFly?at(297,240):`translate(${b.x}px,${b.y}px)`;
-    if(isFly){$('art').classList.add('open');setTimeout(()=>$('art').classList.remove('open'),800)}
-    if(f.animate)f.animate([{opacity:1,transform:start},{opacity:1,offset:.4,transform:at(isFly?305:200,isFly?170:110)},{opacity:1,transform:at(220,150)}],{duration:600,easing:'ease-in'});
-    setTimeout(()=>{$('art').classList.add('shut');kick();setTimeout(()=>{$('art').classList.remove('shut');kick();burst($('art').classList.contains('ill')?'💫':icon==='💧'?'💧':'💖')},350)},560);
+    if(fly){c.add('open');setTimeout(()=>c.remove('open'),800)}
+    bits.push(fly?{s:'fly',at:performance.now(),ms:600,x:57,y:46,dx:-12,dy:-19,arc:14}:{s:'drop',at:performance.now(),ms:600,x:45,y:0,dx:0,dy:27,arc:0});
+    setTimeout(()=>{c.add('shut');kick();setTimeout(()=>{c.remove('shut');kick();burst(c.contains('ill')?'💫':fly?'💖':'💧')},350)},560);
   },300);
   render(msg);
 }
@@ -234,8 +531,11 @@ $('food').onsubmit=ev=>{
   ev.preventDefault();roll();
   const n=$('name').value.trim(),k=Math.round(+$('kcal').value);
   if(!n||!(k>0))return;
-  s.foods.push({n,k});ev.target.reset();
-  feed('🪰',ev.submitter||$('food'),`Chomp! Snappy loved sharing your ${n}.`);
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  s.foods.push({n,k,id,p:true});fresh.add(id);ev.target.reset();
+  const c=cv.classList;c.remove('asleep');c.add('open');setTimeout(()=>c.remove('open'),800);
+  cv.scrollIntoView({block:'center',behavior:'smooth'});
+  render(`A ${SIZE_NAME[flySize(k)]} fly buzzed out of the jar! Drag it into Snappy's mouth, or tap it below.`);
 };
 document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{roll();s.water.push(+b.dataset.ml);feed('💧',b,'Gulp! Ahh, refreshing.')});
 $('undo').onclick=()=>{s.water.pop();render()};
@@ -257,34 +557,56 @@ function act(k){
   if(k==='nap')return;
   kick();
   if(k==='sing'||k==='burp'){art.classList.add('shut');setTimeout(()=>art.classList.remove('shut'),250)}
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!$('plant').animate)return;
-  $('plant').animate(tilt?tilt.map(r=>({rotate:r})):[{translate:'0'},{translate:'0 12px'},{translate:'0 -55px'},{translate:'0'},{translate:'0 -20px'},{translate:'0'}],{duration:k==='dance'?1800:900,easing:'ease-in-out'});
+  if(!calm)move={k,at:performance.now(),ms:k==='dance'?1800:900};
 }
 document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
 // now and then he does something on his own
 setInterval(()=>{const c=$('art').classList;if(!c.contains('asleep')&&!c.contains('ill')&&!document.hidden){kick();c.add('shut');setTimeout(()=>c.remove('shut'),200)}},9000);
 
 let pick=null;
-const fill=()=>{if(pick)$('kcal').value=Math.max(1,Math.round(pick*(+$('grams').value||0)/100))};
-$('grams').oninput=fill;
-$('name').oninput=$('kcal').oninput=()=>{pick=null};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+function card(p,k){
+  const pic=el('span','pic'),info=el('span','info',p.product_name);
+  if(p.image_front_small_url)pic.style.backgroundImage=`url("${encodeURI(p.image_front_small_url)}")`;
+  info.append(el('small','',[p.brands,`${k} cal per 100 g`].filter(Boolean).join(' · ')));
+  return [pic,info];
+}
+function total(){
+  const g=+$('grams').value||0;
+  $('total').textContent=`${Math.round(pick.k*g/100)} calories`;
+  $('go').disabled=Math.round(pick.k*g/100)<1;
+  [...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',+c.dataset.g===g));
+}
+function choose(p,k){
+  pick={k,n:[p.product_name,p.brands].filter(Boolean).join(', ')};
+  const serving=Math.round(+p.serving_quantity)||0;
+  $('head').replaceChildren(...card(p,k));
+  $('chips').replaceChildren(...[...new Set([serving,50,100,200].filter(Boolean))].map(g=>{
+    const b=el('button','',g===serving?`1 serving (${g} g)`:`${g} g`);
+    b.type='button';b.dataset.g=g;b.onclick=()=>{$('grams').value=g;total()};return b}));
+  $('grams').value=serving||100;total();
+  $('results').hidden=true;$('picked').hidden=false;$('found').textContent='How much did you have?';
+}
+$('grams').oninput=total;
+$('go').onclick=()=>{
+  $('name').value=pick.n;$('kcal').value=Math.round(pick.k*+$('grams').value/100);
+  $('food').requestSubmit();
+  $('picked').hidden=true;$('results').replaceChildren();$('q').value='';$('found').textContent='';
+};
 $('find').onsubmit=async ev=>{
   ev.preventDefault();
-  const q=$('q').value.trim(),code=/^\d{8,14}$/.test(q),base='https://world.openfoodfacts.org/',f='fields=product_name,brands,nutriments,serving_quantity';
-  $('found').textContent='Searching…';$('results').replaceChildren();
+  const q=$('q').value.trim(),code=/^\d{8,14}$/.test(q),base='https://world.openfoodfacts.org/',f='fields=product_name,brands,nutriments,serving_quantity,image_front_small_url';
+  $('found').textContent='Searching…';$('results').replaceChildren();$('picked').hidden=true;$('results').hidden=false;
   try{
     const r=await fetch(code?`${base}api/v2/product/${q}.json?${f}`:`${base}cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&${f}`);
     if(!r.ok&&r.status!==404)throw 0;
     const d=await r.json();
     const list=(code?[d.product]:d.products||[]).filter(p=>p&&p.product_name&&p.nutriments&&p.nutriments['energy-kcal_100g']>=0);
-    $('found').textContent=list.length?'Tap the one you ate.':'No match with calories listed. Try other words, or type it in below.';
+    $('found').textContent=list.length?'Tap the one you ate.':'No match with calories listed. Try other words, or type it in yourself.';
     $('results').replaceChildren(...list.map(p=>{
-      const li=document.createElement('li'),b=document.createElement('button'),k=Math.round(p.nutriments['energy-kcal_100g']);
-      const n=[p.product_name,p.brands].filter(Boolean).join(', ');
-      b.type='button';b.textContent=`${n}: ${k} cal per 100 g`;b.style.cssText='width:100%;text-align:left;color:var(--ink)';
-      b.onclick=()=>{pick=k;$('name').value=n;$('grams').value=+p.serving_quantity||100;fill();$('results').replaceChildren();$('found').textContent='Check the grams, then feed a fly.'};
-      li.append(b);return li}));
-  }catch(e){$('found').textContent='Search did not respond. Wait a minute and try again, or type it in below.'}
+      const li=el('li'),b=el('button'),k=Math.round(p.nutriments['energy-kcal_100g']);
+      b.type='button';b.append(...card(p,k));b.onclick=()=>choose(p,k);li.append(b);return li}));
+  }catch(e){$('found').textContent='Search did not respond. Wait a minute and try again, or type it in yourself.'}
 };
 
 render();
