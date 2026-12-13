@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feed Snappy</title>
+<meta name="claude:search" content="A calorie and water tracker where you care for a googly-eyed carnivorous plant, like a virtual pet. Log food and drinks to watch it chomp and perk up.">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dcefe6;--card:#fbfffc;--ink:#173226;--soft:#557466;--leaf:#3f9142;--trap:#c22762;--pot:#e8a31d;--water:#1c7fc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10231d;--card:#19332a;--ink:#e6f6ec;--soft:#9dbfaf;--water:#4fb0f0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10231d;--card:#19332a;--ink:#e6f6ec;--soft:#9dbfaf;--water:#4fb0f0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Nunito,system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:16px}
+h1,h2{font-family:"Bagel Fat One",cursive;font-weight:400;margin:0}
+h1{font-size:2.2rem;text-align:center}h2{font-size:1.25rem}
+#say{text-align:center;min-height:2.8em;margin:4px 0;font-weight:800}
+svg{display:block;width:100%;max-height:330px;overflow:visible}
+#jaw{transform-origin:110px 150px;transition:transform .15s}
+#plant{transform-origin:170px 260px;transition:transform .5s}
+.shut #jaw{transform:rotate(34deg)}
+#fly{position:fixed;font-size:2rem;left:0;top:0;opacity:0;pointer-events:none}
+section{background:var(--card);border-radius:22px;padding:16px;margin-top:14px}
+.row{display:flex;gap:8px;margin-top:10px}
+input,button{font:800 1rem Nunito,system-ui,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--soft);background:transparent;color:var(--ink);min-width:0}
+input{flex:1;width:100%}
+button{cursor:pointer;background:var(--leaf);border-color:var(--leaf);color:#fff}
+button.w{flex:1;background:var(--water);border-color:var(--water)}
+:focus-visible{outline:3px solid var(--trap);outline-offset:2px}
+progress{width:100%;height:16px;accent-color:var(--trap)}
+#wbar{accent-color:var(--water)}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;overflow-wrap:anywhere}
+li button{background:none;border:0;color:var(--soft);padding:4px 8px}
+label{color:var(--soft);font-size:.85rem;flex:1}
+.sway{transform-origin:170px 265px;animation:sway 4s ease-in-out infinite alternate}
+#jaw{animation:gape 3s ease-in-out infinite alternate}
+.lid{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:blink 4.5s infinite}
+.leaf{transform-origin:170px 262px;animation:flap 2.6s ease-in-out infinite alternate}
+.tongue{transform-origin:135px 165px;animation:lick 3.4s ease-in-out infinite}
+.drool{animation:drip 2.8s ease-in infinite}
+.buzz{animation:buzz 5s linear infinite}
+#jar{cursor:pointer}
+#sick{display:none}
+.ill #sick{display:block}
+.ill #skin stop:first-child{stop-color:#d5d96b}
+.ill #skin stop:last-child{stop-color:#77823a}
+.ill .sway{animation-duration:8s}
+.ill .lid{animation:none;transform:scaleY(.45)}
+.shut #throat{opacity:0}
+.asleep .lid{animation:none;transform:scaleY(1)}
+.asleep .sway{animation-duration:7s}
+.acts{flex-wrap:wrap;justify-content:center}
+.acts button{flex:1 1 28%}
+#lid{transition:transform .25s}
+.open #lid{transform:translate(14px,-18px) rotate(8deg)}
+.jf{animation:jitter 1.3s linear infinite alternate}
+@keyframes jitter{25%{translate:7px -9px}50%{translate:-6px -3px}75%{translate:4px 8px}to{translate:-5px 5px}}
+@keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes gape{from{rotate:-4deg}to{rotate:3deg}}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes flap{to{rotate:4deg}}
+@keyframes lick{0%,60%,100%{rotate:0deg;translate:0}75%{rotate:-8deg;translate:14px -3px}}
+@keyframes drip{0%{opacity:0;translate:0}20%{opacity:1}100%{opacity:0;translate:0 60px}}
+@keyframes buzz{0%,100%{translate:0}20%{translate:-35px 30px}40%{translate:-5px 65px}60%{translate:25px 20px}80%{translate:-20px -15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.drool{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Feed Snappy</h1>
+<p id="say" aria-live="polite"></p>
+<svg id="art" viewBox="0 0 340 340" role="img" aria-label="Snappy, a flytrap with googly eyes">
+<defs><radialGradient id="mouth"><stop stop-color="#ff6f9c"/><stop offset="1" stop-color="#8f0f45"/></radialGradient><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8bd05a"/><stop offset="1" stop-color="#2f7d3a"/></linearGradient></defs>
+<g id="plant"><g class="sway">
+<path d="M170 270C175 220 100 225 112 155" fill="none" stroke="var(--leaf)" stroke-width="18" stroke-linecap="round"/>
+<path d="M170 265C172 225 112 222 109 168" fill="none" stroke="#a5dc72" stroke-width="4" stroke-linecap="round"/>
+<path d="M185 265C230 240 215 205 245 210s10 28-4 15M150 265C120 245 110 275 90 255s8-24 12-10" fill="none" stroke="#6db54a" stroke-width="4" stroke-linecap="round"/>
+<g class="leaf"><path d="M165 260Q90 270 70 215Q140 200 165 260Z" fill="url(#skin)"/><path d="M165 260Q120 245 78 219M128 246l-4-22M128 246l-25 6" fill="none" stroke="#c4ea90" stroke-width="2"/></g>
+<g class="leaf" style="animation-delay:-1.3s"><path d="M175 255Q260 265 285 205Q200 190 175 255Z" fill="url(#skin)"/><path d="M175 255Q230 235 277 209M220 236l4-24M220 236l30 6" fill="none" stroke="#c4ea90" stroke-width="2"/></g>
+<!-- lower jaw -->
+<g id="throat"><path d="M108 150Q185 105 266 120L262 167Q190 185 108 150Z" fill="#3d0522"/><path d="M130 157Q175 145 226 163Q232 172 210 175Q165 176 130 157Z" fill="#e8628f"/></g>
+<path d="M105 150Q150 245 270 165Q190 175 105 150Z" fill="url(#skin)" stroke="#245e2d" stroke-width="3"/>
+<path d="M108 151Q180 190 269 165Q190 175 108 151Z" fill="#a81d55"/>
+
+
+<g id="tl" fill="#fffbe8" stroke="#b9a97c" stroke-width="1"></g>
+
+<g id="jaw">
+<path d="M105 150Q110 30 275 118Q190 125 105 150Z" fill="url(#skin)" stroke="#245e2d" stroke-width="3"/>
+<g fill="#c4ea90"><circle cx="128" cy="112" r="5"/><circle cx="122" cy="128" r="3"/><circle cx="244" cy="106" r="4"/><circle cx="173" cy="103" r="3"/></g>
+<path d="M108 149Q185 106 273 118Q190 125 108 149Z" fill="#a81d55"/>
+
+<g id="tu" fill="#fffbe8" stroke="#b9a97c" stroke-width="1"></g>
+
+<g stroke="#173226" stroke-width="3" fill="#fff"><circle cx="142" cy="73" r="29"/><circle cx="204" cy="76" r="33"/></g>
+<circle id="p1" r="13" fill="#111"/><circle id="p2" r="15" fill="#111"/>
+<g fill="#72bd4d" stroke="#245e2d" stroke-width="2"><circle class="lid" cx="142" cy="73" r="30"/><circle class="lid" cx="204" cy="76" r="34"/></g>
+</g>
+</g></g>
+<g id="sick" font-size="34" aria-hidden="true"><text x="262" y="190">🌡️</text><text x="70" y="95">💫</text></g>
+<text class="buzz" x="285" y="80" font-size="22" aria-hidden="true">🪰</text>
+<path d="M108 268h124l-17 66h-90z" fill="var(--pot)"/><rect x="98" y="256" width="144" height="22" rx="8" fill="var(--pot)" stroke="#b77c0b" stroke-width="3"/>
+<ellipse cx="170" cy="258" rx="62" ry="7" fill="#5b3a22"/>
+<path d="M113 290l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 9-6" fill="none" stroke="#fff3c4" stroke-width="4"/>
+<text x="170" y="322" text-anchor="middle" font-family="Bagel Fat One,cursive" font-size="20" fill="#5b3a22">Snappy</text>
+<g id="jar">
+<rect x="262" y="250" width="70" height="84" rx="16" fill="#bfe9ff" fill-opacity=".3" stroke="#8ccbe0" stroke-width="4"/>
+<g font-size="17" aria-hidden="true"><text class="jf" x="270" y="277">🪰</text><text class="jf" x="303" y="286" style="animation-delay:-.4s">🪰</text><text class="jf" x="283" y="300" style="animation-delay:-.9s">🪰</text></g>
+<rect x="270" y="308" width="54" height="19" rx="4" fill="#fff3c4"/><text x="297" y="322" text-anchor="middle" font-family="Bagel Fat One,cursive" font-size="13" fill="#5b3a22">Flies</text>
+<path d="M271 262v38" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<g id="lid"><rect x="268" y="237" width="58" height="15" rx="5" fill="#c22762"/></g>
+</g>
+</svg>
+<div class="row acts"><button data-act="pet">Pet</button><button data-act="dance">Dance</button><button data-act="jump">Jump</button><button data-act="sing">Sing</button><button data-act="burp">Burp</button><button data-act="nap">Nap</button></div>
+
+<section>
+<h2>Food</h2>
+<p><span id="ctext"></span></p><progress id="cbar" aria-label="Calories toward goal"></progress>
+<form id="find"><div class="row"><input id="q" type="search" placeholder="Search a product or barcode" aria-label="Search a product or barcode" required><button>Search</button></div></form>
+<p id="found" aria-live="polite"></p><ul id="results"></ul>
+<div class="row"><label>Grams you ate<input id="grams" type="number" min="1" max="3000" value="100"></label></div>
+<p><small>Food data from <a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (ODbL). Check odd values against the packet.</small></p>
+<form id="food">
+<div class="row"><input id="name" placeholder="What did you eat?" aria-label="Food name" required></div>
+<div class="row"><input id="kcal" type="number" min="1" max="5000" placeholder="Calories" aria-label="Calories" required><button>Feed a fly</button></div>
+</form>
+<ul id="list"></ul>
+</section>
+
+<section>
+<h2>Water</h2>
+<p><span id="wtext"></span></p><progress id="wbar" aria-label="Water toward goal"></progress>
+<div class="row"><button class="w" data-ml="250">+250 ml</button><button class="w" data-ml="500">+500 ml</button><button class="w" id="undo">Undo</button></div>
+</section>
+
+<section>
+<h2>Daily goals</h2>
+<div class="row"><label>Calories<input id="cg" type="number" min="1200" max="6000" step="50"></label><label>Water (ml)<input id="wg" type="number" min="500" max="5000" step="250"></label></div>
+</section>
+</main>
+<div id="fly" aria-hidden="true">🪰</div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toDateString();
+let s={day:today(),foods:[],water:[],cg:2000,wg:2000};
+try{Object.assign(s,JSON.parse(localStorage.getItem('snappy')))}catch(e){}
+function roll(){if(s.day!==today()){s.day=today();s.foods=[];s.water=[]}}
+function save(){try{localStorage.setItem('snappy',JSON.stringify(s))}catch(e){}}
+
+function render(msg){
+  roll();
+  const c=s.foods.reduce((a,f)=>a+f.k,0), w=s.water.reduce((a,b)=>a+b,0);
+  $('ctext').textContent=`${c} of ${s.cg} calories today`;
+  $('wtext').textContent=`${w} of ${s.wg} ml today`;
+  $('cbar').max=s.cg;$('cbar').value=c;$('wbar').max=s.wg;$('wbar').value=w;
+  $('cg').value=s.cg;$('wg').value=s.wg;
+  $('list').replaceChildren(...s.foods.map((f,i)=>{
+    const li=document.createElement('li'),t=document.createElement('span'),b=document.createElement('button');
+    t.textContent=`🪰 ${f.n}, ${f.k} cal`;b.textContent='Remove';
+    b.onclick=()=>{s.foods.splice(i,1);render()};
+    li.append(t,b);return li}));
+  const thirsty=w<s.wg/4;
+  const ill=c>s.cg*1.1;
+  $('art').classList.toggle('ill',ill);
+  $('plant').style.transform=ill?'rotate(8deg) scaleY(.92)':thirsty?'rotate(5deg) scaleY(.94)':'';
+  $('say').textContent=ill?'Oof, too many flies! Snappy has a tummy ache and needs a little nap.':msg||(!c&&!w?'Snappy is waiting for breakfast. Log some food to send him a fly, or add water.':
+    w>=s.wg&&c?'Fed and watered. Snappy is thriving!':
+    thirsty?'Snappy is a bit droopy. Got any water?':
+    !c?'Nicely watered. Now Snappy wants a snack.':'Snappy is happy to share your day.');
+  save();
+}
+
+// fangs placed along each lip curve, tips pointing into the mouth
+function fangs(id,cy,y1,x1,dir,n,from){
+  const pt=t=>[(1-t)**2*105+2*t*(1-t)*190+t*t*x1,(1-t)**2*150+2*t*(1-t)*cy+t*t*y1];
+  let h='';
+  for(let i=0;i<n;i++){
+    const t=from+i*(.92-from)/(n-1),[ax,ay]=pt(t-.035),[bx,by]=pt(t+.035),len=(8+9*Math.sin(Math.PI*t))*(i%2?.75:1);
+    const tx=(ax+bx)/2-4,ty=(ay+by)/2+dir*len;
+    h+=`<path d="M${ax} ${ay}Q${ax} ${ay+dir*len*.6} ${tx} ${ty}Q${bx} ${ty-dir*len*.4} ${bx} ${by}Z"/>`;
+  }
+  $(id).innerHTML=h;
+}
+fangs('tu',125,118,275,1,8,.22);
+fangs('tl',175,165,270,-1,7,.27);
+
+// googly eyes: each pupil is a loose spring pulled down by gravity
+const eyes=[{el:$('p1'),x:142,y:73,r:14},{el:$('p2'),x:204,y:76,r:16}].map(e=>({...e,dx:0,dy:e.r,vx:0,vy:0}));
+const kick=()=>eyes.forEach(e=>{e.vx+=Math.random()*16-8;e.vy-=8+Math.random()*5});
+(function tick(){
+  for(const e of eyes){
+    e.vy+=.7;
+    if($('art').classList.contains('ill')){const t=Date.now()/180;e.vx+=Math.cos(t);e.vy+=Math.sin(t)}
+    e.vx*=.96;e.vy*=.96;e.dx+=e.vx;e.dy+=e.vy;
+    const d=Math.hypot(e.dx,e.dy);
+    if(d>e.r){const nx=e.dx/d,ny=e.dy/d,v=e.vx*nx+e.vy*ny;e.dx=nx*e.r;e.dy=ny*e.r;if(v>0){e.vx-=1.6*v*nx;e.vy-=1.6*v*ny}}
+    e.el.setAttribute('cx',e.x+e.dx);e.el.setAttribute('cy',e.y+e.dy);
+  }
+  requestAnimationFrame(tick);
+})();
+$('jar').onclick=e=>{e.stopPropagation();$('name').focus()};
+$('art').onclick=()=>{kick();burst('✨');render('Boing! That tickles.')};
+
+function burst(icon){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<8;i++){
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.textContent=icon;t.setAttribute('x',180);t.setAttribute('y',150);t.setAttribute('font-size',22);
+    $('art').append(t);
+    if(!t.animate){t.remove();continue}
+    t.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.random()*220-110}px,${-60-Math.random()*100}px)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-out'}).onfinish=()=>t.remove();
+  }
+}
+
+function feed(icon,from,msg){
+  $('art').classList.remove('asleep');
+  const f=$('fly'),isFly=icon==='🪰';
+  f.textContent=icon;
+  $('art').scrollIntoView({block:'nearest',behavior:'smooth'});
+  setTimeout(()=>{
+    const at=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform($('art').getScreenCTM());return `translate(${p.x-16}px,${p.y-22}px)`};
+    const b=from.getBoundingClientRect(),start=isFly?at(297,240):`translate(${b.x}px,${b.y}px)`;
+    if(isFly){$('art').classList.add('open');setTimeout(()=>$('art').classList.remove('open'),800)}
+    if(f.animate)f.animate([{opacity:1,transform:start},{opacity:1,offset:.4,transform:at(isFly?305:200,isFly?170:110)},{opacity:1,transform:at(220,150)}],{duration:600,easing:'ease-in'});
+    setTimeout(()=>{$('art').classList.add('shut');kick();setTimeout(()=>{$('art').classList.remove('shut');kick();burst($('art').classList.contains('ill')?'💫':icon==='💧'?'💧':'💖')},350)},560);
+  },300);
+  render(msg);
+}
+
+$('food').onsubmit=ev=>{
+  ev.preventDefault();roll();
+  const n=$('name').value.trim(),k=Math.round(+$('kcal').value);
+  if(!n||!(k>0))return;
+  s.foods.push({n,k});ev.target.reset();
+  feed('🪰',ev.submitter||$('food'),`Chomp! Snappy loved sharing your ${n}.`);
+};
+document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{roll();s.water.push(+b.dataset.ml);feed('💧',b,'Gulp! Ahh, refreshing.')});
+$('undo').onclick=()=>{s.water.pop();render()};
+$('cg').onchange=e=>{s.cg=Math.min(6000,Math.max(1200,+e.target.value||2000));render()};
+$('wg').onchange=e=>{s.wg=Math.min(5000,Math.max(500,+e.target.value||2000));render()};
+const moves={
+  pet:['💕','Snappy leans in for head scratches.',['0','-7deg','4deg','-5deg','0']],
+  dance:['🎶','Snappy is busting a move!',['0','-14deg','14deg','-14deg','14deg','0']],
+  jump:['✨','Boing! Snappy is practising his box jumps.',null],
+  sing:['🎵','La la laaa! Snappy sings the song of his people.',['0','-6deg','6deg','0']],
+  burp:['💨','BURP! Pardon him.',['0','9deg','-3deg','0']],
+  nap:['💤','Shh. Snappy is having a nap.',null]
+};
+function act(k){
+  const art=$('art'),[icon,line,tilt]=moves[k],ill=art.classList.contains('ill');
+  art.classList.toggle('asleep',k==='nap');
+  if(ill&&k!=='nap'&&k!=='pet'){$('say').textContent='Snappy is too queasy for that. Maybe a pet or a nap?';return}
+  $('say').textContent=line;burst(icon);
+  if(k==='nap')return;
+  kick();
+  if(k==='sing'||k==='burp'){art.classList.add('shut');setTimeout(()=>art.classList.remove('shut'),250)}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!$('plant').animate)return;
+  $('plant').animate(tilt?tilt.map(r=>({rotate:r})):[{translate:'0'},{translate:'0 12px'},{translate:'0 -55px'},{translate:'0'},{translate:'0 -20px'},{translate:'0'}],{duration:k==='dance'?1800:900,easing:'ease-in-out'});
+}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
+// now and then he does something on his own
+setInterval(()=>{const c=$('art').classList;if(!c.contains('asleep')&&!c.contains('ill')&&!document.hidden){kick();c.add('shut');setTimeout(()=>c.remove('shut'),200)}},9000);
+
+let pick=null;
+const fill=()=>{if(pick)$('kcal').value=Math.max(1,Math.round(pick*(+$('grams').value||0)/100))};
+$('grams').oninput=fill;
+$('name').oninput=$('kcal').oninput=()=>{pick=null};
+$('find').onsubmit=async ev=>{
+  ev.preventDefault();
+  const q=$('q').value.trim(),code=/^\d{8,14}$/.test(q),base='https://world.openfoodfacts.org/',f='fields=product_name,brands,nutriments,serving_quantity';
+  $('found').textContent='Searching…';$('results').replaceChildren();
+  try{
+    const r=await fetch(code?`${base}api/v2/product/${q}.json?${f}`:`${base}cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&${f}`);
+    if(!r.ok&&r.status!==404)throw 0;
+    const d=await r.json();
+    const list=(code?[d.product]:d.products||[]).filter(p=>p&&p.product_name&&p.nutriments&&p.nutriments['energy-kcal_100g']>=0);
+    $('found').textContent=list.length?'Tap the one you ate.':'No match with calories listed. Try other words, or type it in below.';
+    $('results').replaceChildren(...list.map(p=>{
+      const li=document.createElement('li'),b=document.createElement('button'),k=Math.round(p.nutriments['energy-kcal_100g']);
+      const n=[p.product_name,p.brands].filter(Boolean).join(', ');
+      b.type='button';b.textContent=`${n}: ${k} cal per 100 g`;b.style.cssText='width:100%;text-align:left;color:var(--ink)';
+      b.onclick=()=>{pick=k;$('name').value=n;$('grams').value=+p.serving_quantity||100;fill();$('results').replaceChildren();$('found').textContent='Check the grams, then feed a fly.'};
+      li.append(b);return li}));
+  }catch(e){$('found').textContent='Search did not respond. Wait a minute and try again, or type it in below.'}
+};
+
+render();
+</script>
+</body>
+</html>
